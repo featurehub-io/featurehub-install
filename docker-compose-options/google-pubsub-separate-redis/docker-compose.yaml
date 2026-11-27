@@ -34,7 +34,6 @@ services:
   mr-server:
     image: featurehub/mr:latest
     restart: always
-    user: 999:999
     volumes:
       - ./common-config:/etc/common-config
     env_file:
@@ -50,7 +49,6 @@ services:
   dacha:
     image: featurehub/dacha2:latest
     restart: always
-    user: 999:999
     volumes:
       - ./common-config:/etc/common-config
       # re-read while dacha2 runs (dacha2.redis.config-file), so the fallback can be switched on/off live
@@ -69,7 +67,6 @@ services:
   edge:
     image: featurehub/edge:latest
     restart: always
-    user: 999:999
     volumes:
       - ./common-config:/etc/common-config
     env_file:

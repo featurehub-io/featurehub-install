@@ -14,6 +14,13 @@ You can find the "latest" release notes and previous releases https://github.com
 
 NOTE: From version FeatureHub v1.3.4 and later the containers are run in "non-root users" mode for security reasons.
 
+NOTE: The containers now run as the image's built-in `nobody` user (UID/GID `65534`) instead of `999`, so the
+compose files no longer set `user:`. If you have an existing volume written by an older image (for example the H2
+volume in `all-in-one-h2`), either `chown -R 65534:65534` its data once or add `user: 999:999` back to that service.
+
+NOTE: The Party Server image no longer contains a NATS server. The `all-in-one-*` options run a separate `nats`
+container. `party-server-local-postgres` runs a single Party Server with no message bus at all (in-process events).
+
 == Documentation
 
 https://docs.featurehub.io/featurehub/latest/installation.html#_evaluation_deployment[FeatureHub Evaluation Deployment].
