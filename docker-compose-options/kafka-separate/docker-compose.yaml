@@ -43,7 +43,6 @@ services:
   mr-server:
     image: featurehub/mr:latest
     restart: always
-    user: 999:999
     volumes:
       - ./common-config:/etc/common-config
     env_file:
@@ -60,7 +59,6 @@ services:
   dacha:
     image: featurehub/dacha2:latest
     restart: always
-    user: 999:999
     volumes:
       - ./common-config:/etc/common-config
     env_file:
@@ -78,7 +76,6 @@ services:
   edge:
     image: featurehub/edge:latest
     restart: always
-    user: 999:999
     volumes:
       - ./common-config:/etc/common-config
     env_file:

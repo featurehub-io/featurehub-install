@@ -7,7 +7,6 @@ services:
   mr-server:
     image: featurehub/mr:latest
     restart: always
-    user: 999:999
     volumes:
       - ./app-config:/etc/app-config
     ports:
@@ -19,7 +18,6 @@ services:
   dacha:
     image: featurehub/dacha2:latest
     restart: always
-    user: 999:999
     volumes:
       - ./dacha-config:/etc/app-config
 #      - ./common-config:/etc/common-config
@@ -32,7 +30,6 @@ services:
   edge:
     image: featurehub/edge:latest
     restart: always
-    user: 999:999
     volumes:
       - ./edge-config:/etc/app-config
 # use the below if you wish to override the logs

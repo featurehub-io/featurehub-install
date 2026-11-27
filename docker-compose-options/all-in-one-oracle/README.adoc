@@ -7,3 +7,8 @@ please note that as Oracle tags a LONG time to start, the party server will keep
 until Oracle does come up.
 
 - Oracle is a trademark of Oracle, no infringement is intended or implied.
+
+NOTE: The Party Server image does not contain a NATS server, so this option runs the official `nats` container and
+sets `nats.urls=nats://nats:4222` in `app-config/application.properties`. That lets you run more than one Party
+Server against the same database. If you only want one, see link:../party-server-local-postgres[party-server-local-postgres],
+which needs no NATS at all.

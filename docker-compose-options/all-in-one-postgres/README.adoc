@@ -6,3 +6,8 @@ deploy single containers and this will let you do that.
 Beware that because all Edge traffic routes to the same container as your Admin application, excess Edge
 traffic will cause performance issues with your Admin app.
 
+
+NOTE: The Party Server image does not contain a NATS server, so this option runs the official `nats` container and
+sets `nats.urls=nats://nats:4222` in `app-config/application.properties`. That lets you run more than one Party
+Server against the same database. If you only want one, see link:../party-server-local-postgres[party-server-local-postgres],
+which needs no NATS at all.

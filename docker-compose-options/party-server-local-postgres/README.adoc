@@ -1,0 +1,24 @@
+= Postgres Party Server - Local (in-process) events
+
+This is the simplest production-capable FeatureHub deployment: a single Party Server container talking to a
+Postgres database, with **no NATS or other message bus**. The Party Server runs the Admin app, the Management
+Repository, the Dacha2 cache and the streaming and REST Edge in one process, and when no external event stream is
+configured it passes events between them in-process.
+
+This refers to https://docs.featurehub.io/featurehub/latest/installation.html#_option_1a_low_volume_deployment_streaming_rest_feature_updates[Option 1a].
+
+IMPORTANT: Run only **one** Party Server against this database. In local mode a second Party Server would never hear
+about the first one's changes and would serve stale features until it restarted. FeatureHub does not detect this; the
+Party Server logs a warning at startup when it is in local mode. To run several, use the
+link:../all-in-one-postgres[all-in-one-postgres] option, which adds a NATS server and sets `nats.urls`.
+
+Beware that because all Edge traffic routes to the same container as your Admin application, excess Edge
+traffic will cause performance issues with your Admin app.
+
+Start it with:
+
+----
+docker compose up
+----
+
+and open http://localhost:8085.
